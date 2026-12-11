@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica de Matemáticas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- PANTALLA 1: CONFIGURACIÓN -->
+    <section id="screen-setup" class="screen active">
+      <header class="app-header">
+        <h1>¡Hora de practicar!</h1>
+        <p class="subtitle">Elige un nivel preestablecido o configura cada operación a tu gusto.</p>
+      </header>
+
+      <!-- Niveles preestablecidos -->
+      <div class="form-group">
+        <label class="group-label">1. Niveles preestablecidos</label>
+        <div class="presets-grid">
+          <button type="button" class="preset-btn" data-preset="nivel1">
+            <span class="preset-title">Nivel 1</span>
+            <span class="preset-desc">Fácil</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="nivel2">
+            <span class="preset-title">Nivel 2</span>
+            <span class="preset-desc">Medio</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="nivel3">
+            <span class="preset-title">Nivel 3</span>
+            <span class="preset-desc">Difícil</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="nivel4">
+            <span class="preset-title">Nivel 4</span>
+            <span class="preset-desc">Experto</span>
+          </button>
+          <button type="button" class="preset-btn preset-special active" data-preset="cristian">
+            <span class="preset-title">⭐ Nivel Cristian</span>
+            <span class="preset-desc">Suma 3×3c · Resta 3c · Mult. 2×2c (10 ej.)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Configuración individual por operación -->
+      <div class="form-group">
+        <label class="group-label">2. Configuración por operación</label>
+        <div class="op-cards">
+
+          <!-- SUMA -->
+          <div class="op-card active" id="op-card-add">
+            <div class="op-card-header">
+              <div class="op-card-title">
+                <span class="op-symbol">+</span>
+                <span>Suma</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-add" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="op-card-body">
+              <div class="setting-row">
+                <span class="setting-label">Sumandos:</span>
+                <div class="mini-chips" id="add-terms-group">
+                  <button type="button" class="chip-btn" data-value="2">2</button>
+                  <button type="button" class="chip-btn active" data-value="3">3</button>
+                  <button type="button" class="chip-btn" data-value="4">4</button>
+                  <button type="button" class="chip-btn" data-value="5">5</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span class="setting-label">Cifras:</span>
+                <div class="mini-chips" id="add-digits-group">
+                  <button type="button" class="chip-btn" data-value="1">1</button>
+                  <button type="button" class="chip-btn" data-value="2">2</button>
+                  <button type="button" class="chip-btn active" data-value="3">3</button>
+                  <button type="button" class="chip-btn" data-value="4">4</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESTA -->
+          <div class="op-card active" id="op-card-sub">
+            <div class="op-card-header">
+              <div class="op-card-title">
+                <span class="op-symbol">−</span>
+                <span>Resta <small>(2 números)</small></span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-sub" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="op-card-body">
+              <div class="setting-row">
+                <span class="setting-label">Respuesta:</span>
+                <div class="mini-chips two-cols" id="sub-neg-group">
+                  <button type="button" class="chip-btn active" data-value="false">Solo positivos</button>
+                  <button type="button" class="chip-btn" data-value="true">Con negativos</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span class="setting-label">Cifras:</span>
+                <div class="mini-chips" id="sub-digits-group">
+                  <button type="button" class="chip-btn" data-value="1">1</button>
+                  <button type="button" class="chip-btn" data-value="2">2</button>
+                  <button type="button" class="chip-btn active" data-value="3">3</button>
+                  <button type="button" class="chip-btn" data-value="4">4</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MULTIPLICACIÓN -->
+          <div class="op-card active" id="op-card-mul">
+            <div class="op-card-header">
+              <div class="op-card-title">
+                <span class="op-symbol">×</span>
+                <span>Multiplicación</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-mul" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="op-card-body">
+              <div class="setting-row">
+                <span class="setting-label">Signos:</span>
+                <div class="mini-chips two-cols" id="mul-signs-group">
+                  <button type="button" class="chip-btn active" data-value="false">Sin signos</button>
+                  <button type="button" class="chip-btn" data-value="true">Con signos (+/−)</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span class="setting-label">Números:</span>
+                <div class="mini-chips three-cols" id="mul-factors-group">
+                  <button type="button" class="chip-btn active" data-value="2">2</button>
+                  <button type="button" class="chip-btn" data-value="3">3</button>
+                  <button type="button" class="chip-btn" data-value="4">4</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span class="setting-label">Cifras:</span>
+                <div class="mini-chips" id="mul-digits-group">
+                  <button type="button" class="chip-btn" data-value="1">1</button>
+                  <button type="button" class="chip-btn active" data-value="2">2</button>
+                  <button type="button" class="chip-btn" data-value="3">3</button>
+                  <button type="button" class="chip-btn" data-value="4">4</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DIVISIÓN -->
+          <div class="op-card" id="op-card-div">
+            <div class="op-card-header">
+              <div class="op-card-title">
+                <span class="op-symbol">÷</span>
+                <span>División</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-div">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="op-card-body">
+              <div class="setting-row">
+                <span class="setting-label">Tipo:</span>
+                <div class="mini-chips two-cols" id="div-mode-group">
+                  <button type="button" class="chip-btn active" data-value="exact">Exacta</button>
+                  <button type="button" class="chip-btn" data-value="decimal">Con decimales</button>
+                </div>
+              </div>
+              <div class="setting-row">
+                <span class="setting-label">Cifras (divisor):</span>
+                <div class="mini-chips three-cols" id="div-digits-group">
+                  <button type="button" class="chip-btn active" data-value="1">1</button>
+                  <button type="button" class="chip-btn" data-value="2">2</button>
+                  <button type="button" class="chip-btn" data-value="3">3</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Cantidad de ejercicios -->
+      <div class="form-group">
+        <label class="group-label">3. ¿Cuántos ejercicios resolverá?</label>
+        <div class="qty-row">
+          <button type="button" class="chip-btn qty-btn active" data-qty="10">10</button>
+          <button type="button" class="chip-btn qty-btn" data-qty="15">15</button>
+          <button type="button" class="chip-btn qty-btn" data-qty="20">20</button>
+          <input
+            type="number"
+            id="custom-qty"
+            class="custom-qty-input"
+            placeholder="Otro"
+            min="1"
+            max="100"
+            inputmode="numeric"
+          >
+        </div>
+      </div>
+
+      <p id="setup-error" class="error-msg" hidden></p>
+
+      <button type="button" id="btn-start" class="primary-btn">
+        ¡Empezar ejercicios! 🚀
+      </button>
+    </section>
+
+    <!-- PANTALLA 2: PRÁCTICA -->
+    <section id="screen-practice" class="screen">
+      <div class="practice-topbar">
+        <button type="button" id="btn-back" class="icon-btn" title="Volver al menú">
+          ← Menú
+        </button>
+        <span class="mode-pill" id="practice-mode-label">Nivel Cristian</span>
+        <button type="button" id="btn-sound" class="icon-btn" title="Activar o silenciar sonido">
+          🔊
+        </button>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span id="progress-text">Resueltas: 0 de 10</span>
+          <span id="mistakes-text" class="mistakes-pill">Errores: 0</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Navegación libre entre ejercicios -->
+      <div class="nav-controls">
+        <button type="button" id="btn-prev" class="nav-btn">← Anterior</button>
+        <span id="exercise-counter" class="exercise-counter">Ejercicio 1 de 10</span>
+        <button type="button" id="btn-next" class="nav-btn">Siguiente →</button>
+      </div>
+
+      <!-- Indicadores rápidos por número de ejercicio -->
+      <div id="exercise-dots" class="exercise-dots" aria-label="Lista de ejercicios"></div>
+
+      <div class="exercise-card" id="exercise-card">
+        <span id="paper-tip" class="paper-tip">📝 Resuélvelo en tu hoja y escribe el resultado</span>
+        <div id="question-display" class="question-display">123 + 456 + 789</div>
+
+        <form id="answer-form" class="answer-form" autocomplete="off">
+          <div class="answer-input-wrap">
+            <button
+              type="button"
+              id="btn-toggle-sign"
+              class="sign-btn"
+              title="Cambiar signo positivo o negativo"
+              hidden
+            >+/−</button>
+            <input
+              type="text"
+              id="answer-input"
+              class="answer-input"
+              placeholder="Tu respuesta"
+              inputmode="decimal"
+              required
+            >
+          </div>
+          <button type="submit" id="btn-check" class="primary-btn check-btn">
+            Comprobar ✓
+          </button>
+        </form>
+
+        <div id="solved-banner" class="solved-banner" hidden></div>
+        <div id="feedback-box" class="feedback-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: FINAL -->
+    <section id="screen-finish" class="screen">
+      <div id="confetti-container" class="confetti-container"></div>
+      <div class="finish-content">
+        <div class="trophy-icon">🏆</div>
+        <h2>¡Muy bien, terminaste!</h2>
+        <p class="subtitle" id="finish-subtitle">Completaste todos tus ejercicios con éxito.</p>
+
+        <div class="stats-grid two-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-completed">10</span>
+            <span class="stat-label">Resueltas</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-mistakes">0</span>
+            <span class="stat-label">Errores</span>
+          </div>
+        </div>
+
+        <div class="finish-actions">
+          <button type="button" id="btn-repeat-round" class="primary-btn">
+            Practicar otra ronda 🔄
+          </button>
+          <button type="button" id="btn-config" class="secondary-btn">
+            Cambiar configuración ⚙️
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
